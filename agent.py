@@ -22,7 +22,7 @@ tools = [
     get_company_policy,
 ]
 
-# تحميل نموذج Gemini (يدعم Tool Calling بكفاءة عالية)
+# تحميل نموذج Gemini
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
     temperature=0,
@@ -51,7 +51,7 @@ agent = create_tool_calling_agent(llm, tools, prompt)
 agent_executor = AgentExecutor(
     agent=agent,
     tools=tools,
-    verbose=True,  # لعرض خطوات استدعاء الأدوات في الـ Terminal
+    verbose=True,
     handle_parsing_errors=True,
 )
 
@@ -80,4 +80,17 @@ def run_hr_assistant(user_message: str, history: list) -> str:
             "chat_history": chat_history,
         }
     )
-    return response["output"]
+
+    # <-- التعديل يبدأ من هنا (الأسطر الأخيرة في الملف) -->
+    output = response["output"]
+
+    if isinstance(output, list):
+        text_parts = []
+        for item in output:
+            if isinstance(item, dict) and "text" in item:
+                text_parts.append(item["text"])
+            else:
+                text_parts.append(str(item))
+        return "\n".join(text_parts)
+
+    return str(output)

@@ -1,0 +1,6 @@
+langchain
+langchain-classic
+langchain-google-genai
+langsmith
+python-dotenv
+gradio

@@ -1,0 +1,56 @@
+[
+  {"id": 1, "category": "direct", "question": "Can you pull up the employee details for E67890?", "expected_tool": "get_employee_details"},
+  {"id": 2, "category": "direct", "question": "Which department does employee E11223 work in?", "expected_tool": "get_employee_details"},
+  {"id": 3, "category": "direct", "question": "What is the job title of the person with ID E12345?", "expected_tool": "get_employee_details"},
+  {"id": 4, "category": "direct", "question": "How many leave days does E12345 have left?", "expected_tool": "check_leave_balance"},
+  {"id": 5, "category": "direct", "question": "Please check the remaining leave balance for E67890.", "expected_tool": "check_leave_balance"},
+  {"id": 6, "category": "direct", "question": "My employee ID is E11223. Do I have enough paid leave to take 5 days off?", "expected_tool": "check_leave_balance"},
+  {"id": 7, "category": "direct", "question": "What is the company policy on remote work?", "expected_tool": "get_company_policy"},
+  {"id": 8, "category": "direct", "question": "What are the official working hours?", "expected_tool": "get_company_policy"},
+  {"id": 9, "category": "direct", "question": "On what day of the month are salaries paid?", "expected_tool": "get_company_policy"},
+  {"id": 10, "category": "direct", "question": "Generate interview questions for a Data Scientist.", "expected_tool": "generate_interview_questions"},
+  {"id": 11, "category": "direct", "question": "I need some interview questions for a marketing manager role.", "expected_tool": "generate_interview_questions"},
+
+  {"id": 12, "category": "vague", "question": "Who is E11223?", "expected_tool": "get_employee_details"},
+  {"id": 13, "category": "vague", "question": "I'm E67890 and I'm planning a holiday. How much time off can I still take?", "expected_tool": "check_leave_balance"},
+  {"id": 14, "category": "vague", "question": "Am I allowed to do my job from home a couple of days a week?", "expected_tool": "get_company_policy"},
+  {"id": 15, "category": "vague", "question": "How many vacation days do full-time staff get per year?", "expected_tool": "get_company_policy"},
+  {"id": 16, "category": "vague", "question": "I'm meeting a candidate for an AI Engineer position tomorrow. What should I ask them?", "expected_tool": "generate_interview_questions"},
+
+  {
+    "id": 17, "category": "memory",
+    "history": [
+      {"role": "user", "content": "Hi, my employee ID is E12345."},
+      {"role": "assistant", "content": "Hello! Thanks for sharing your employee ID. How can I help you today?"}
+    ],
+    "question": "How many leave days do I have left?",
+    "expected_tool": "check_leave_balance"
+  },
+  {
+    "id": 18, "category": "memory",
+    "history": [
+      {"role": "user", "content": "What is the remaining leave balance for E67890?"},
+      {"role": "assistant", "content": "Sara Mansour (E67890) has 18 remaining leave days."}
+    ],
+    "question": "And what is her role?",
+    "expected_tool": "get_employee_details"
+  },
+  {
+    "id": 19, "category": "memory",
+    "history": [
+      {"role": "user", "content": "Can you check my leave balance?"},
+      {"role": "assistant", "content": "Sure. Could you please give me your Employee ID (e.g., E12345)?"}
+    ],
+    "question": "It's E11223",
+    "expected_tool": "check_leave_balance"
+  },
+  {
+    "id": 20, "category": "memory",
+    "history": [
+      {"role": "user", "content": "Generate interview questions for a Data Scientist."},
+      {"role": "assistant", "content": "Here are some questions: 1. How do you handle imbalanced datasets in classification problems? 2. Explain the bias-variance tradeoff with a real-world example."}
+    ],
+    "question": "Great, now do the same for a Software Engineer.",
+    "expected_tool": "generate_interview_questions"
+  }
+]

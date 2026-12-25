@@ -39,6 +39,9 @@ hr-ai-assistant/
 ├── hr_tools.py          # HR tool definitions and mock employee/policy databases
 ├── agent.py             # LangChain tool-calling agent and conversation memory
 ├── app.py               # Gradio web interface with streaming support
+├── eval/
+│   ├── test_cases.json  # 20 questions with the expected tool for each
+│   └── run_eval.py      # Tool-selection evaluation script
 └── README.md            # Project documentation
 ```
 
@@ -91,6 +94,28 @@ You can test the assistant using sample Employee IDs (`E12345`, `E67890`, `E1122
 - *"Can you retrieve employee details for E67890?"*
 - *"Generate interview questions for a Data Scientist."*
 - *"What is the company policy on remote work?"*
+
+---
+
+## 📊 Evaluation
+
+The evaluation checks whether the agent picks the right tool for a question. A case passes only if the expected tool was called and no other tool was.
+
+| Question type | Passed |
+|---|---|
+| Direct requests | 11/11 |
+| Vague wording | 5/5 |
+| Follow-ups that rely on conversation memory | 4/4 |
+| **Tool-selection accuracy** | **20/20 (100%)** |
+
+Results are from a single run with `gemini-3.5-flash-lite` on 2026-12-25.
+
+**Failure patterns:** none appeared in this run. The set is small and every question has one correct tool, so it does not cover cases such as a missing employee ID or a request that needs two tools.
+
+Run it yourself (requires `GOOGLE_API_KEY` in `.env`):
+```powershell
+python eval/run_eval.py
+```
 
 ---
 

@@ -48,7 +48,7 @@ hr-ai-assistant/
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/aboodyal1996/hr-ai-assistant.git](https://github.com/aboodyal1996/hr-ai-assistant.git)
+git clone https://github.com/aboodyal1996/hr-ai-assistant.git
 cd hr-ai-assistant
 ```
 
@@ -70,7 +70,7 @@ GOOGLE_API_KEY="your_google_gemini_api_key"
 
 # LangSmith Tracing Configuration
 LANGCHAIN_TRACING_V2=true
-LANGCHAIN_ENDPOINT="[https://api.smith.langchain.com](https://api.smith.langchain.com)"
+LANGCHAIN_ENDPOINT="https://api.smith.langchain.com"
 LANGCHAIN_API_KEY="your_langsmith_api_key"
 LANGCHAIN_PROJECT="HR-Assistant-Project"
 ```

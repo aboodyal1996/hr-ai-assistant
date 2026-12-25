@@ -18,26 +18,6 @@ This project automates daily employee HR inquiries by connecting an LLM to dedic
 
 ---
 
-## 📸 Screenshots
-
-**Home screen with example prompts**
-
-![Home screen of the HR assistant with four example prompts](docs/screenshots/home.jpg)
-
-**Leave balance question**
-
-![The assistant answers that employee E12345 has 12 leave days remaining](docs/screenshots/leave-balance.jpg)
-
-**Company policy question**
-
-![The assistant explains the company's remote work policy](docs/screenshots/policy-question.jpg)
-
-**Leave balance question in Arabic**
-
-![The assistant answers an Arabic question about the leave balance of E12345 in Arabic](docs/screenshots/leave-balance-arabic.jpg)
-
----
-
 ## 🛠️ Tech Stack
 
 - **Language:** Python 3.10+

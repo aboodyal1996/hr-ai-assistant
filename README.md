@@ -119,20 +119,11 @@ You can test the assistant using sample Employee IDs (`E12345`, `E67890`, `E1122
 
 ## 📊 Evaluation
 
-The evaluation checks whether the agent picks the right tool for a question. A case passes only if the expected tool was called and no other tool was.
+`eval/run_eval.py` measures tool selection: whether the agent calls the right tool for an employee's question. It runs the agent on the 20 questions in `eval/test_cases.json`, which include direct requests, vague wording, and follow-ups that rely on conversation memory.
 
-| Question type | Passed |
-|---|---|
-| Direct requests | 11/11 |
-| Vague wording | 5/5 |
-| Follow-ups that rely on conversation memory | 4/4 |
-| **Tool-selection accuracy** | **20/20 (100%)** |
+A case passes only if the expected tool was called and no other tool was. The script prints the result of each case and the overall tool-selection accuracy.
 
-Results are from a single run with `gemini-3.5-flash-lite` on 2026-12-25.
-
-**Failure patterns:** none appeared in this run. The set is small and every question has one correct tool, so it does not cover cases such as a missing employee ID or a request that needs two tools.
-
-Run it yourself (requires `GOOGLE_API_KEY` in `.env`):
+To run it, set `GOOGLE_API_KEY` in `.env`, then:
 ```powershell
 python eval/run_eval.py
 ```
